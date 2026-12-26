@@ -1,7 +1,5 @@
 # Creating Custom Threat Intelligence Indicators
 
-**Colby Hinchy** · Log(N) Pacific Cyber Range · December 25, 2026
-
 My goal was to save IPs from failed logons as custom indicators in Microsoft Sentinel. I could then check other logs for the same addresses without retyping them in each query.
 
 ## Choosing the IP addresses
