@@ -1,0 +1,11 @@
+let BadIPs = toscalar(
+    ThreatIntelIndicators
+    | where TimeGenerated > ago(365d)
+    | where Data.name == "Malicious Behavior"
+    | where SourceSystem in ("Custom", "CustomH")
+    | where startofday(Created) == datetime(2026-12-25)
+    | summarize make_set(ObservableValue)
+);
+DeviceLogonEvents
+| where RemoteIP in (BadIPs)
+| project TimeGenerated, AccountName, DeviceName, RemoteIP, ActionType

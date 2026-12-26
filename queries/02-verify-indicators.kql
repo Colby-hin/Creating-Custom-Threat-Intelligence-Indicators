@@ -1,0 +1,5 @@
+// My two source labels and the date I created the indicators in UTC.
+ThreatIntelIndicators
+| where Data.name == "Malicious Behavior"
+| where SourceSystem in ("Custom", "CustomH")
+| where startofday(Created) == datetime(2026-12-25)

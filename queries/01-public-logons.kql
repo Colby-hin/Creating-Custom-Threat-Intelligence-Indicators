@@ -1,0 +1,5 @@
+// Public logon events grouped by source IP and action type. My time range was the last 24 hours.
+DeviceLogonEvents
+| where RemoteIPType == "Public"
+| summarize Count = count() by RemoteIP, ActionType
+| order by Count desc

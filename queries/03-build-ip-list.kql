@@ -1,0 +1,10 @@
+// The same filters limit the list to the two indicators I verified in the lab.
+let BadIPs = toscalar(
+    ThreatIntelIndicators
+    | where TimeGenerated > ago(365d)
+    | where Data.name == "Malicious Behavior"
+    | where SourceSystem in ("Custom", "CustomH")
+    | where startofday(Created) == datetime(2026-12-25)
+    | summarize make_set(ObservableValue)
+);
+print(BadIPs);
